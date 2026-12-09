@@ -2,5 +2,6 @@
 node_modules
 package-lock.json
 accent-color.css
+private_key
 
 .DS_Store
