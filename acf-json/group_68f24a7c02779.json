@@ -89,6 +89,27 @@
             "endpoint": 1
         },
         {
+            "key": "field_6b19a516ba435",
+            "label": "Page Heading",
+            "name": "page_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_68f24b8ab8872",
             "label": "Style",
             "name": "page_header_style",
@@ -220,5 +241,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796842729
+    "modified": 1796842788
 }
