@@ -8553,7 +8553,7 @@ ul.uk-nav-sub {
 }
 
 .uk-height-large {
-  height: 450px;
+  height: 640px;
 }
 
 .uk-height-max-small {
@@ -8565,7 +8565,7 @@ ul.uk-nav-sub {
 }
 
 .uk-height-max-large {
-  max-height: 450px;
+  max-height: 640px;
 }
 
 /* ========================================================================
@@ -13623,43 +13623,30 @@ p:has(.uk-button + .uk-button) {
   margin-bottom: 0;
 }
 
-.post-single .post-content-wrapper {
-  margin-bottom: 80px;
+.post-single h2, .post-single h3, .post-single h4, .post-single h5 {
+  color: #002F86;
 }
-.post-single .post-content-wrapper .post-header {
-  text-align: center;
-}
-.post-single .post-content-wrapper .post-header .post-type {
-  color: #000000;
-  display: block;
-  font-family: "acumin-pro", sans-serif;
-  font-size: 15px;
-  letter-spacing: 3px;
-  margin: 70px 0 30px;
-  text-transform: uppercase;
-}
-.post-single .post-content-wrapper .post-header h1.post-title {
-  margin: 0 auto 26px;
-  padding: 0 5rem;
-}
-.post-single .post-content-wrapper .post-header .post-subhead p {
-  font-size: 22px;
-}
-.post-single .post-content-wrapper .post-header .post-featured-image {
+.post-single .post-featured-image {
   margin: 40px auto 40px;
   text-align: center;
 }
-.post-single .post-content-wrapper .post-header .post-featured-image img {
+.post-single .post-featured-image img {
   width: 100%;
+  border-radius: 2rem;
+  aspect-ratio: 16/8;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
-.post-single .post-content-wrapper .post-header .post-meta {
-  border-top: 1px solid #6E6F72;
+.post-single .post-content-wrapper {
+  margin-bottom: 80px;
+}
+.post-single .post-content-wrapper .post-meta {
   margin-bottom: 40px;
   padding: 13px 0 0;
   text-align: left;
   text-transform: uppercase;
 }
-.post-single .post-content-wrapper .post-header .post-meta time {
+.post-single .post-content-wrapper .post-meta time {
   font-family: "acumin-pro", sans-serif;
   font-size: 15px;
   letter-spacing: 1px;
@@ -16478,10 +16465,11 @@ body .fc-section-dark .callout-background--white h2 {
 
 .steps-container .step .eyebrow-container {
   padding: 1.5rem;
-  padding-left: 3rem;
+  padding-left: 2rem;
   margin-right: -1rem;
   background-color: #002F86;
   clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 50%, calc(100% - 2rem) 100%, 0 100%, 0% 50%);
+  text-align: center;
 }
 @media screen and (max-width: 991px) {
   .steps-container .step .eyebrow-container {
@@ -16505,7 +16493,7 @@ body .fc-section-dark .callout-background--white h2 {
   }
 }
 .steps-container .step:first-child .eyebrow-container {
-  padding-left: 2rem;
+  padding-left: 1rem;
 }
 @media screen and (max-width: 991px) {
   .steps-container .step:first-child .eyebrow-container {
@@ -16521,20 +16509,95 @@ body .fc-section-dark .callout-background--white h2 {
   }
 }
 
-& .fc-section-dark .steps-container .step .eyebrow-container,
-& .fc-section-image .steps-container .step .eyebrow-container {
-  background-color: #ffffff;
-}
-& .fc-section-dark .steps-container .step .eyebrow-container .g-section-subtitle,
-& .fc-section-image .steps-container .step .eyebrow-container .g-section-subtitle {
-  color: #002F86;
-}
-
 & .fc-section-image .steps-container {
   filter: drop-shadow(0 0 1.75rem #041a42);
 }
 & .fc-section-image .steps-container .step .step-content p {
   text-shadow: 0 0 1rem #041a42;
+}
+
+.steps-container .step:where(:first-child:last-child) .eyebrow-container {
+  background-color: #1C4699;
+}
+
+.steps-container .step:where(:nth-child(1):nth-last-child(2)) .eyebrow-container {
+  background-color: rgb(28, 70, 153);
+}
+
+.steps-container .step:where(:nth-child(2):nth-last-child(1)) .eyebrow-container {
+  background-color: rgb(70, 114, 194);
+}
+
+.steps-container .step:where(:nth-child(1):nth-last-child(3)) .eyebrow-container {
+  background-color: rgb(28, 70, 153);
+}
+
+.steps-container .step:where(:nth-child(2):nth-last-child(2)) .eyebrow-container {
+  background-color: rgb(49, 92, 174);
+}
+
+.steps-container .step:where(:nth-child(3):nth-last-child(1)) .eyebrow-container {
+  background-color: rgb(70, 114, 194);
+}
+
+.steps-container .step:where(:nth-child(1):nth-last-child(4)) .eyebrow-container {
+  background-color: rgb(28, 70, 153);
+}
+
+.steps-container .step:where(:nth-child(2):nth-last-child(3)) .eyebrow-container {
+  background-color: rgb(42, 85, 167);
+}
+
+.steps-container .step:where(:nth-child(3):nth-last-child(2)) .eyebrow-container {
+  background-color: rgb(56, 99, 180);
+}
+
+.steps-container .step:where(:nth-child(4):nth-last-child(1)) .eyebrow-container {
+  background-color: rgb(70, 114, 194);
+}
+
+.steps-container .step:where(:nth-child(1):nth-last-child(5)) .eyebrow-container {
+  background-color: rgb(28, 70, 153);
+}
+
+.steps-container .step:where(:nth-child(2):nth-last-child(4)) .eyebrow-container {
+  background-color: rgb(39, 81, 163);
+}
+
+.steps-container .step:where(:nth-child(3):nth-last-child(3)) .eyebrow-container {
+  background-color: rgb(49, 92, 174);
+}
+
+.steps-container .step:where(:nth-child(4):nth-last-child(2)) .eyebrow-container {
+  background-color: rgb(60, 103, 184);
+}
+
+.steps-container .step:where(:nth-child(5):nth-last-child(1)) .eyebrow-container {
+  background-color: rgb(70, 114, 194);
+}
+
+.steps-container .step:where(:nth-child(1):nth-last-child(6)) .eyebrow-container {
+  background-color: rgb(28, 70, 153);
+}
+
+.steps-container .step:where(:nth-child(2):nth-last-child(5)) .eyebrow-container {
+  background-color: rgb(36, 79, 161);
+}
+
+.steps-container .step:where(:nth-child(3):nth-last-child(4)) .eyebrow-container {
+  background-color: rgb(45, 88, 169);
+}
+
+.steps-container .step:where(:nth-child(4):nth-last-child(3)) .eyebrow-container {
+  background-color: rgb(53, 96, 178);
+}
+
+.steps-container .step:where(:nth-child(5):nth-last-child(2)) .eyebrow-container {
+  background-color: rgb(62, 105, 186);
+}
+
+.steps-container .step:where(:nth-child(6):nth-last-child(1)) .eyebrow-container {
+  background-color: rgb(70, 114, 194);
 }
 
 .fc-wrapper p,
