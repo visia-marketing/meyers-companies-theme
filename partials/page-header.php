@@ -54,7 +54,7 @@
     }
     ?>
     <div class="page-header-content-wrapper fc-section fc-section-<?php echo esc_attr($page_heading_background ?? ''); ?> page-header-<?php echo esc_attr($page_heading_size ?? ''); ?>">
-      <div class="uk-container <?php if( get_post_type() == 'post'): ?> uk-container-small<?php endif; ?> uk-text-left uk-flex">
+      <div class="uk-container uk-container-large  uk-text-left uk-flex">
           <div class="page-header-content uk-flex uk-flex-column uk-flex-center">
 
           <?php if( $show_breadcrumbs ): ?>
