@@ -4,6 +4,13 @@
   width: 100%;
 }
 
+// Slider + arrow nav share one wrapper so the section's row gap doesn't split them
+.cards-carousel-outer {
+  width: 100%;
+  // Lets the carousel measure the uk-container width (100cqw) for the edge fade
+  container-type: inline-size;
+}
+
 // ── Shared card foundation ────────────────────────────────────────────────
 .fc-section-cards {
   row-gap: 2.5rem;
@@ -12,7 +19,64 @@
     text-align: center;
   }
 
-  > div { display: flex; }
+  &:not(.carousel-wrapper) > div { display: flex; }
+
+  // ── Carousel (Slick) ─────────────────────────────────────────────────────
+  &.carousel-wrapper {
+    // Let neighbouring slides bleed edge to edge; .fc-section clips at the viewport
+    .slick-list {
+      margin: 0 -0.75rem;
+      padding: 1rem 0 1.5rem;
+      overflow: visible;
+    }
+
+    // ACF "Overflow: Hidden" — full-bleed list masked so side cards fade out
+    // between the container edge and the screen edge. --carousel-bleed is the
+    // gap from the uk-container edge to the viewport edge (100cqw = the
+    // container width, via .cards-carousel-outer's container-type). Negative
+    // margins stretch the list to the viewport; matching padding keeps its
+    // content box (which Slick sizes slides from) = container + slide gutters.
+    &.carousel-overflow--hidden .slick-list {
+      --carousel-bleed: calc((100vw - 100cqw) / 2);
+      // Cards are fully hidden for this distance in from each viewport edge,
+      // then fade in to fully visible at the uk-container edge. Capped at the
+      // bleed so it never reaches the in-container cards.
+      --carousel-fade-start: min(2.5rem, var(--carousel-bleed));
+
+      margin: 0 calc(var(--carousel-bleed) * -1);
+      padding-left: calc(var(--carousel-bleed) - 0.75rem);
+      padding-right: calc(var(--carousel-bleed) - 0.75rem);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent var(--carousel-fade-start), #000 var(--carousel-bleed), #000 calc(100% - var(--carousel-bleed)), transparent calc(100% - var(--carousel-fade-start)));
+              mask-image: linear-gradient(to right, transparent var(--carousel-fade-start), #000 var(--carousel-bleed), #000 calc(100% - var(--carousel-bleed)), transparent calc(100% - var(--carousel-fade-start)));
+    }
+
+    .slick-track {
+      display: flex;
+    }
+
+    .slick-slide {
+      float: none;
+      height: auto;
+      padding: 0 0.75rem;
+
+      // Slick 1.8.1 wraps each slide in div > div
+      > div,
+      .carousel-slide {
+        display: flex !important;
+        height: 100%;
+      }
+    }
+
+    .slick-prev:before,
+    .slick-next:before {
+      content: none;
+    }
+
+    .slick-arrow svg * {
+      stroke: #072E6E;
+    }
+  }
 
   .uk-card {
     border-radius: 0.75rem;
@@ -256,28 +320,42 @@
       }
     }
   }
-
-
-  // ── Slick arrows ─────────────────────────────────────────────────────────
-  .slick-arrow {
-    height: 100% !important;
-    width: 3rem;
-    z-index: 99;
-
-    &.slick-prev {
-      background: linear-gradient(90deg, rgba($gray-bg, 1) 25%, rgba($gray-bg, 0) 100%);
-
-      @media screen and (min-width: 1400px) { left: -3rem !important; }
-    }
-
-    &.slick-next {
-      background: linear-gradient(270deg, rgba($gray-bg, 1) 25%, rgba($gray-bg, 0) 100%);
-
-      @media screen and (min-width: 1400px) { right: -3rem !important; }
-    }
-  }
 }
 
+
+// ── Carousel arrows (rendered below the slider) ─────────────────────────
+.carousel-nav {
+  display: flex;
+  justify-content: flex-start;
+  align-self: stretch;
+  width: 100%;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+
+  &:empty { display: none; }
+
+  .slick-arrow {
+    position: static;
+    transform: none;
+    width: auto;
+    height: 3rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: transparent;
+
+    &:before { content: none; }
+
+    svg {
+      height: 1.5rem;
+      width: auto;
+      * { stroke: #072E6E; }
+    }
+
+    &:hover, &:focus { background: transparent; opacity: 0.7; }
+  }
+}
 
 .fc-section-dark .cards-style--basic *:not(h3, span) { color: $black !important; }
 .fc-section-dark .cards-style--basic h3 { color: $blue !important; }

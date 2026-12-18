@@ -2,6 +2,7 @@
 $card_source = get_sub_field('card_source'); // Manual or Post Type
 $cards = get_sub_field('cards');
 $display = get_sub_field('cards_display'); // Grid or Slider
+$overflow = get_sub_field('carousel_overflow') === 'hidden' ? 'hidden' : 'visible'; // Carousel only
 $per_row = get_sub_field('cards_per_row'); // 3, 4, 5
 
 $hover = get_sub_field('hover_effect');
@@ -42,7 +43,8 @@ switch ($per_row) {
     <?php get_template_part('flexible/section_header'); ?>
 
     <?php if($display == "carousel"): ?>
-        <div id="<?php echo $rand_id;?>" class="fc-section-cards carousel-wrapper" data-slides-to-show="<?php echo $per_row; ?>" data-duration="<?php echo $aos_duration; ?>" data-step="<?php echo $aos_step; ?>">
+        <div class="cards-carousel-outer" <?php if($aos != false): ?>data-aos="<?php echo esc_attr($aos); ?>" data-aos-duration="<?php echo esc_attr($aos_duration); ?>"<?php endif; ?>>
+        <div id="<?php echo $rand_id;?>" class="fc-section-cards carousel-wrapper carousel-overflow--<?php echo esc_attr($overflow); ?>" data-slides-to-show="<?php echo esc_attr($per_row); ?>">
     <?php else: ?>
         <div class="cards-grid-outer">
         <div id="<?php echo $rand_id;?>" class="fc-section-cards uk-width-1-1 grid-container uk-grid uk-grid-medium">
@@ -57,7 +59,11 @@ switch ($per_row) {
             $card_url  = is_array($link) ? ( $link['url']   ?? '' ) : ( $link ?? '' );
             $card_title = is_array($link) ? ( $link['title'] ?? 'Read More' ) : 'Read More';
         ?>
+        <?php if($display == "carousel"): ?>
+        <div class="carousel-slide">
+        <?php else: ?>
         <div class="<?php echo $width_class; ?>" <?php if($aos != false): ?>data-aos="<?php echo $aos; ?>" data-aos-duration="<?php echo $aos_duration; ?>" data-aos-delay="<?php echo $delay; ?>"<?php endif; ?>>
+        <?php endif; ?>
             <div class="<?php echo $card_class; ?>">
                 <div class="uk-flex uk-flex-column uk-position-relative uk-card--inner">
 
@@ -107,19 +113,7 @@ switch ($per_row) {
 
     </div>
     <?php if($display != "carousel"): ?></div><?php endif; ?>
-
-<?php if($display == "carousel"): ?>
-
-    <style>
-
-        #<?php echo $rand_id;?> .carousel-wrapper .slick-prev:before,
-        #<?php echo $rand_id;?> .carousel-wrapper .slick-next:before{
-            content: '' !important;
-        }
-
-        #<?php echo $rand_id;?> .carousel-wrapper svg *{
-            stroke: #072E6E;
-        }
-
-    </style>
-<?php endif; ?>
+    <?php if($display == "carousel"): ?>
+        <div class="carousel-nav"></div>
+        </div><!-- .cards-carousel-outer -->
+    <?php endif; ?>
