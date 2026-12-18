@@ -103,9 +103,9 @@ $accordion-default-title-gap: 15px !default;
 $global-medium-font-size: 1.25rem !default;
 $accordion-default-title-font-size: $global-medium-font-size !default;
 $accordion-default-title-line-height: 1.4 !default;
-$global-emphasis-color: #333 !default;
-$accordion-default-title-color: $global-emphasis-color !default;
-$global-color: #000 !default;
+// $global-emphasis-color: #333 !default;
+// $accordion-default-title-color: $global-emphasis-color !default;
+$global-color: $black;
 $accordion-default-title-hover-color: $global-color !default;
 $accordion-default-content-margin-top: $global-margin !default;
 

@@ -32,6 +32,43 @@
             "save_options": 0
         },
         {
+            "key": "field_6a1c2e7f9b3d1",
+            "label": "Overflow",
+            "name": "carousel_overflow",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_699505fab74b7",
+                        "operator": "==",
+                        "value": "carousel"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "12",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "visible": "Visible",
+                "hidden": "Hidden"
+            },
+            "default_value": "visible",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
             "key": "field_69a75c1e4470f",
             "label": "Card Style",
             "name": "card_style",
@@ -351,5 +388,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1774148609
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1797606631
 }
